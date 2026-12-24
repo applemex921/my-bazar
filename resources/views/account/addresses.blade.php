@@ -1,0 +1,14 @@
+@extends('layouts.account', ['heading' => __('Address')])
+@section('main')
+<div class="acc-head"><h1>{{ __('Address') }}</h1></div>
+<details class="fold" @if ($errors->any()) open @endif><summary class="btn">{{ icon('plus', 17) }}{{ __('Add new address') }}</summary>
+<form class="box" method="post" action="{{ route('account.addresses') }}">@csrf
+    <div class="two"><label class="field"><span>{{ __('Label') }} <em>*</em></span><input name="label" required maxlength="40" value="{{ old('label', __('Home')) }}"></label><label class="field"><span>{{ __('Name') }} <em>*</em></span><input name="name" required maxlength="100" value="{{ old('name', auth()->user()->name) }}"></label></div>
+    <div class="two"><label class="field"><span>{{ __('Mobile Number') }} <em>*</em></span><input name="phone" required inputmode="tel" maxlength="17" value="{{ old('phone', auth()->user()->phone) }}"></label><label class="field"><span>{{ __('Address') }} <em>*</em></span><input name="address" required maxlength="250" value="{{ old('address') }}"></label></div>
+    @include('partials.place-fields', ['values' => ['district' => old('district'), 'thana' => old('thana')]])
+    <label class="tick"><input type="checkbox" name="is_default" value="1">{{ __('Use this address first') }}</label><br><button class="btn">{{ __('Save address') }}</button></form></details><br>
+@if ($addresses->isEmpty())<div class="nothing">{{ icon('map-pin', 54) }}<p>{{ __('No address saved') }}</p></div>@endif
+@if (setting('map_enabled', '1'))@php($me = auth()->user())<section class="box my-place"><h2>{{ __('My location on the map') }}</h2>@if ($me->lat !== null)@include('partials.map', ['lat' => $me->lat, 'lng' => $me->lng])<div class="locate-row"><a class="btn line" href="{{ route('location') }}">{{ __('Change') }}</a><form method="post" action="{{ route('location.delete') }}">@csrf @method('delete')<button class="link red">{{ __('Remove') }}</button></form></div>@else<p>{{ __('You have not shared a location. It helps the delivery person find you.') }}</p><a class="btn line" href="{{ route('location') }}">{{ icon('map-pin', 17) }}{{ __('Set my location') }}</a>@endif</section>@endif
+<div class="tiles">@foreach ($addresses as $address)<div class="tile"><header>{{ $address->label }}@if ($address->is_default)<span class="pill added">{{ __('Default') }}</span>@endif</header><p>{{ $address->name }}, {{ $address->phone }}<br>{{ implode(', ', array_filter([$address->address, $address->thana, $address->district])) }}</p><form method="post" action="{{ route('address.delete', $address->id) }}" data-confirm="Delete this address?" style="margin-top:10px">@csrf @method('delete')<button class="link red">{{ __('Delete') }}</button></form></div>@endforeach</div>
+<script type="application/json" id="places">@json(config('locations'))</script>
+@endsection

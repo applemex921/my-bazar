@@ -1,0 +1,7 @@
+@extends('layouts.account', ['heading' => __('Payments')])
+@section('main')
+<div class="acc-head"><h1>{{ __('Payments') }}</h1></div>
+<div class="stats"><div class="stat"><div><b>{{ taka($month) }}</b>{{ __('This month spent') }}</div>{{ icon('calendar', 24) }}</div><div class="stat"><div><b>{{ taka($half) }}</b>{{ __('Last 6 month spent') }}</div>{{ icon('chart-column', 24) }}</div><div class="stat"><div><b>{{ taka($total) }}</b>{{ __('Total spent') }}</div>{{ icon('wallet', 24) }}</div></div>
+<h2 class="table-title">{{ __('Payments history') }}</h2>
+<div class="table"><table><thead><tr><th>{{ __('Date & time') }}</th><th>{{ __('TXN id') }}</th><th>{{ __('Method') }}</th><th>{{ __('Amount') }}</th><th>{{ __('Status') }}</th><th>{{ __('Action') }}</th></tr></thead><tbody>@forelse ($payments as $payment)<tr><td>{{ $payment->created_at->format('d M Y, h:i A') }}</td><td>{{ $payment->transaction_id ?? '-' }}</td><td>{{ App\Services\Payments\Gateways::label($payment->method) }}</td><td>{{ taka($payment->amount, 2) }}</td><td><span class="pill {{ $payment->status }}">{{ __(ucfirst($payment->status)) }}</span></td><td><a class="link" href="{{ App\Http\Controllers\CheckoutController::link('order.confirmed', $payment->order) }}">{{ __('View order') }}</a></td></tr>@empty<tr><td colspan="6" class="none">{{ __('No Payment Found') }}</td></tr>@endforelse</tbody></table></div>{{ $payments->links('partials.pager') }}
+@endsection

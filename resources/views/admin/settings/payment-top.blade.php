@@ -1,0 +1,1 @@
+<div class="note plain">{{ icon('wallet', 19) }}<div>Here you set the ways where the customer sends money to you and you check it. For companies that check it by themselves (SSLCommerz, bKash online, Nagad online and more), open <a href="{{ route('admin.settings', 'gateways') }}">Payment gateways</a>.</div></div>

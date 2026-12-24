@@ -1,0 +1,6 @@
+@extends('layouts.account', ['heading' => __('Become an Agent')])
+@section('main')
+<div class="acc-head"><h1>{{ __('Become an Agent') }}</h1></div>
+@if ($application && $application->status !== 'closed')<div class="tile"><header>{{ __('Your application') }}<span class="pill {{ $application->status }}">{{ __(ucfirst($application->status)) }}</span></header><p>{{ $application->subject }}{{ __('. We will contact you at') }} {{ $application->phone }}.</p></div>@else
+<form class="box" method="post" action="{{ route('account.agent') }}">@csrf<p style="margin-bottom:16px">{{ __('Sell our products in your area. Tell us a little about yourself and we will call you.') }}</p><div class="two"><label class="field"><span>{{ __('Mobile number') }} <em>*</em></span><input name="phone" required maxlength="20" value="{{ old('phone', auth()->user()->phone) }}"></label><label class="field"><span>{{ __('Your area') }} <em>*</em></span><input name="area" required maxlength="150" value="{{ old('area') }}"></label></div><label class="field"><span>{{ __('About you') }} <em>*</em></span><textarea name="body" rows="4" required maxlength="2000">{{ old('body') }}</textarea></label><button class="btn">{{ __('Send application') }}</button></form>@endif
+@endsection

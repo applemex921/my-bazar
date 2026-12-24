@@ -1,0 +1,21 @@
+# Private or made by the shop itself. These never go to GitHub.
+.env
+.env.*
+!.env.example
+/database/*.sqlite*
+/public/uploads/*
+!/public/uploads/.gitkeep
+/storage/app/private/*
+/storage/logs/*.log
+/storage/framework/tmp
+/storage/framework/files-ok
+/storage/framework/installed
+/storage/framework/install.lock
+*.log
+/node_modules
+.DS_Store
+Thumbs.db
+.phpunit.result.cache
+/.phpunit.cache
+
+# The vendor folder is NOT here on purpose: with it in GitHub, no hosting needs Composer.

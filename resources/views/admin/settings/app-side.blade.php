@@ -1,0 +1,1 @@
+<section class="panel"><header><h2>For the app developer</h2></header><p class="muted">The app reads these values from this address when it starts:</p><p class="code">{{ route('app.config') }}</p><p class="muted">The website is ready for a web view: it fits a phone, and login, cart and checkout work inside it.</p></section>

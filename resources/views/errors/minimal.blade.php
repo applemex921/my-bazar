@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>@yield('title')</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf9f5;font:16px/1.6 "Open Sans",system-ui,sans-serif;color:#1d2322;text-align:center}div{padding:30px;max-width:460px}b{display:block;font-size:88px;line-height:1;color:#e88327}h1{font-size:24px;margin:14px 0 6px}p{margin:0 0 24px;color:#5d6664}a{display:inline-block;background:#06231e;color:#fff;text-decoration:none;border-radius:6px;padding:12px 26px;font-weight:600}</style></head>
+<body><div><b>@yield('code')</b><h1>@yield('title')</h1><p>@yield('text')</p><a href="{{ url('/') }}">{{ __('Go to the home page') }}</a></div></body></html>

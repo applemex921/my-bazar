@@ -1,0 +1,1 @@
+<span class="stars" role="img" aria-label="{{ $rating }} {{ __('out of 5 stars') }}">@for ($star = 1; $star <= 5; $star++){{ icon('star-fill', $size ?? 20, $star <= round($rating) ? 'lit' : '') }}@endfor</span>

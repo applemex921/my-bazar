@@ -1,0 +1,1 @@
+@if ($order->fraud_status === 'fake')<span class="pill cancelled">Fake</span>@elseif ($order->fraud_status === 'suspicious')<span class="pill pending">{{ icon('triangle-alert', 12) }}{{ $order->risk_score }}% risk</span>@endif

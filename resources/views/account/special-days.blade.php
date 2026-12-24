@@ -1,0 +1,6 @@
+@extends('layouts.account', ['heading' => __('Manage Special Day')])
+@section('main')
+<div class="acc-head"><h1>{{ __('Manage Special Day') }}</h1></div>
+<details class="fold" @if ($errors->any()) open @endif><summary class="btn">{{ icon('plus', 17) }}{{ __('Add new day') }}</summary><form class="box" method="post" action="{{ route('account.special') }}">@csrf<div class="two"><label class="field"><span>{{ __('Title') }} <em>*</em></span><input name="title" required maxlength="100" placeholder="{{ __('Birthday, anniversary...') }}"></label><label class="field"><span>{{ __('Date') }} <em>*</em></span><input name="date" type="date" required></label></div><button class="btn">{{ __('Save') }}</button></form></details><br>
+@if ($days->isEmpty())<div class="nothing">{{ icon('calendar-heart', 54) }}<p>{{ __('No special days added yet') }}</p><small>{{ __('Click "Add new day" to create your first special day.') }}</small></div>@else<div class="tiles">@foreach ($days as $day)<div class="tile"><header>{{ $day->title }}<form method="post" action="{{ route('special.delete', $day->id) }}" data-confirm="Delete this day?">@csrf @method('delete')<button class="link red">{{ __('Delete') }}</button></form></header>{{ $day->date->format('d F Y') }}</div>@endforeach</div>@endif
+@endsection

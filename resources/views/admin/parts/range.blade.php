@@ -1,0 +1,1 @@
+<nav class="range" aria-label="Time">@foreach ($ranges as $value => $label)<a href="{{ request()->fullUrlWithQuery(['days' => $value, 'page' => null]) }}" @class(['on' => $days === $value])>{{ $label }}</a>@endforeach</nav>
